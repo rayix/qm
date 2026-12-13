@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>量子力学手把手教程</title>
+<style>
+  body { font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.75;
+         color:#222; max-width:900px; margin:24px auto; padding:0 20px; background:#fafafa; }
+  h1 { color:#0b3d91; border-bottom:3px solid #0b3d91; padding-bottom:8px; }
+  h2 { color:#0b3d91; margin-top:34px; }
+  h3 { color:#14509b; }
+  .formula { background:#fff; border:1px solid #dcdcdc; border-left:4px solid #0b3d91;
+             border-radius:6px; padding:10px 14px; margin:14px 0; text-align:center;
+             box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .key { background:#fff8dc; }
+  .formula img { max-height:58px; vertical-align:middle; }
+  code { font-family:Consolas,"Courier New",monospace; background:#f0f0f0;
+         padding:1px 5px; border-radius:3px; font-size:.95em; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; }
+  th,td { border:1px solid #ccc; padding:8px 10px; text-align:left; }
+  th { background:#eef3fb; }
+  .tip { background:#e8f5e9; border-left:4px solid #2e7d32; padding:10px 14px;
+         border-radius:4px; margin:12px 0; }
+  .warn { background:#fdecea; border-left:4px solid #c62828; padding:10px 14px;
+          border-radius:4px; margin:12px 0; }
+  .roadmap { background:#fff; border:1px dashed #0b3d91; border-radius:6px; padding:14px 18px; }
+  ul { padding-left:22px; }
+</style>
+</head>
+<body>
+
+<h1>量子力学 · 手把手教程</h1>
+<p>按"由浅入深、层层递进"组织。假定你学过 <b>微积分、线性代数、普通物理（力学与电磁学）</b>。
+每一步都给出「学什么 → 为什么 → 怎么算 → 练什么」。文中的数学公式全部以图片形式渲染。</p>
+
+<h2>第 0 步：先建立正确的世界观（最重要的一步）</h2>
+<p>学量子力学最大的障碍不是数学，而是<b>直觉</b>。开始前先接受三件事：</p>
+<ol>
+  <li><b>它不是玄学。</b>它是经过无数实验检验、误差精确到小数点后 12 位的物理理论。不要用"粒子是小球"的经典图像硬套它。</li>
+  <li><b>观测会改变系统。</b>测量不是被动"读取"，而是系统与仪器之间的一次相互作用。</li>
+  <li><b>不确定性是内禀的。</b>它并非"仪器不够好"，而是物理世界本身的性质。</li>
+</ol>
+<div class="tip"><b>心态提示：</b>遇到"想不通"的概念（叠加、纠缠），先记住它、用数学描述它，学到后面自然就通了。<b>不要试图用经典直觉强行理解每一步。</b></div>
+<p>先记住一个关键常数（约化普朗克常数，几乎所有公式都会用到）：</p>
+<div class="formula"><img src="images/hbar.png" alt="hbar"/></div>
+
+<h2>第 1 步：补数学工具</h2>
+<p>量子力学的语言是 <b>线性代数 + 复变函数 + 微分方程</b>。你不必一次全掌握，但要明白这些工具是干什么的。</p>
+<table>
+  <tr><th>数学工具</th><th>用途</th><th>需要会什么</th></tr>
+  <tr><td>复数和复函数</td><td>波函数本质是复数</td><td>模、共轭、欧拉公式 e<sup>iθ</sup></td></tr>
+  <tr><td>线性代数</td><td>态矢量、算符、本征值</td><td>矩阵乘法、行列式、本征值/本征向量、正交归一</td></tr>
+  <tr><td>微分方程</td><td>解薛定谔方程</td><td>常微分方程、分离变量法、级数解</td></tr>
+  <tr><td>傅里叶分析</td><td>位置与动量表象转换</td><td>傅里叶变换基本性质</td></tr>
+  <tr><td>概率论</td><td>波恩诠释的基础</td><td>概率密度、归一化、期望值</td></tr>
+</table>
+<p><b>先认识三个核心名词</b>（后面展开）：<b>态矢量</b> |ψ⟩（完整描述系统状态）、<b>算符</b> Â（对应可观测量）、
+<b>本征值与本征态</b>（Â|φ<sub>n</sub>⟩ = a<sub>n</sub>|φ<sub>n</sub>⟩，测量结果只能是某个本征值）。</p>
+<h2>第 2 步：核心概念——波函数与波恩诠释</h2>
+<h3>2.1 波函数与归一化</h3>
+<p>粒子状态用<b>波函数</b> Ψ(x,t) 描述，它是复函数。|Ψ(x,t)|² 表示 t 时刻在 x 附近单位体积内<b>找到粒子的概率密度</b>（波恩诠释）。粒子出现在全空间的概率必须等于 1：</p>
+<div class="formula"><img src="images/norm.png" alt="归一化条件"/></div>
+
+<h3>2.2 可观测量与算符</h3>
+<p>每个可测量物理量对应一个算符（经典量 → 量子算符的替换规则）：</p>
+<div class="formula"><img src="images/op_x.png" alt="位置算符"/></div>
+<div class="formula"><img src="images/op_p.png" alt="动量算符"/></div>
+<div class="formula"><img src="images/op_h.png" alt="哈密顿算符（能量）"/></div>
+
+<h3>2.3 测量公设</h3>
+<p>对处于态 |ψ⟩ 的系统测量 Â：可能结果只能是 Â 的本征值 a<sub>n</sub>；得到 a<sub>n</sub> 的概率为 |c<sub>n</sub>|²（把态在对应本征态上投影）：</p>
+<div class="formula"><img src="images/meas.png" alt="测量概率"/></div>
+<p>测量之后，系统<b>坍缩</b>到对应的本征态 |φ<sub>n</sub>⟩：</p>
+<div class="formula"><img src="images/collapse.png" alt="测量坍缩"/></div>
+<div class="warn">这是量子力学"反直觉"的核心之一，也是哥本哈根诠释的核心。</div>
+
+<h2>第 3 步：薛定谔方程（运动规律）</h2>
+<h3>3.1 含时薛定谔方程</h3>
+<div class="formula key"><img src="images/tdse.png" alt="含时薛定谔方程"/></div>
+<p>这是量子力学的"牛顿第二定律"，决定波函数如何随时间演化。注意：它是<b>决定论</b>的——给定初态，演化唯一确定。</p>
+
+<h3>3.2 定态薛定谔方程（重点）</h3>
+<p>当势能不随时间变化 V=V(x) 时，波函数可分离变量：</p>
+<div class="formula"><img src="images/stationary.png" alt="定态解形式"/></div>
+<p>代入含时方程得到<b>不含时的定态方程</b>——几乎所有具体计算的基础：</p>
+<div class="formula key"><img src="images/tidse.png" alt="定态薛定谔方程"/></div>
+<p>解这个方程，得到本征能量 E<sub>n</sub> 和本征函数 ψ<sub>n</sub>(x)。</p>
+<h2>第 4 步：第一个完整例子——一维无限深势阱</h2>
+<p>这是量子力学的"hello world"：粒子被关在 [0,L] 区间内，边界处势能无穷大。解定态方程（边界条件 ψ(0)=ψ(L)=0）得：</p>
+<div class="formula"><img src="images/well_wf.png" alt="势阱波函数"/></div>
+<div class="formula"><img src="images/well_E.png" alt="势阱能量"/></div>
+<p><b>核心结论：</b></p>
+<ul>
+  <li>能量是<b>离散的</b>（量子化），n 叫<b>量子数</b>。</li>
+  <li>有<b>零点能</b> E<sub>1</sub>≠0，粒子不可能静止在最低点（违反经典直觉）。</li>
+  <li>波函数两端为 0，中间是"驻波"结构，有若干<b>波节</b>（概率为零的点）。</li>
+</ul>
+<div class="tip"><b>动手练：</b>画出 n=1,2,3 的波函数图像，找波节位置。这能帮你直观理解"概率分布"。</div>
+
+<h2>第 5 步：进阶例子——谐振子与氢原子</h2>
+<h3>5.1 谐振子 V(x)=½mω²x²</h3>
+<p>能量谱等间距，存在零点能 E<sub>0</sub>=½ℏω；常用<b>升降算符法</b>求解（量子场论的入门）：</p>
+<div class="formula"><img src="images/ho_E.png" alt="谐振子能量"/></div>
+<h3>5.2 氢原子（三维，球对称）</h3>
+<div class="formula"><img src="images/hyd_E.png" alt="氢原子能级"/></div>
+<p>波函数由主量子数 n、角量子数 l、磁量子数 m 决定，对应角动量量子化，解释了原子光谱。</p>
+
+<h2>第 6 步：核心原理——不确定性原理</h2>
+<div class="formula key"><img src="images/uncert.png" alt="海森堡不确定性原理"/></div>
+<ul>
+  <li>Δx、Δp 是位置和动量的<b>标准差</b>（不是"误差"）。</li>
+  <li>它来自数学事实：位置算符与动量算符<b>不对易</b>：</li>
+</ul>
+<div class="formula"><img src="images/comm.png" alt="对易子"/></div>
+<p>一般形式——对任何两个不对易的可观测量 A、B：</p>
+<div class="formula"><img src="images/gen_uncert.png" alt="一般不确定性关系"/></div>
+<div class="warn"><b>澄清误区：</b>不是"测不准"，而是系统在位置和动量上<b>不可能同时拥有精确值</b>。</div>
+<h2>第 7 步：态矢量、表象与矩阵力学</h2>
+<p>除了薛定谔（波动力学），还有等价的<b>矩阵力学</b>（海森堡）：态用列矢量表示、算符用矩阵表示。</p>
+<div class="formula"><img src="images/matrix.png" alt="态矢量的展开与正交归一"/></div>
+<p>好处：可用纯线性代数处理，便于计算机求解。</p>
+
+<h2>第 8 步（进阶/选学）：纠缠、测量问题与诠释</h2>
+<ul>
+  <li><b>量子纠缠</b>：两个粒子态不可分解，测量一个会影响另一个（EPR 悖论 → 贝尔不等式 → 实验证明非局域性）。</li>
+  <li><b>量子比特（qubit）</b>：叠加态是量子计算的基石：</li>
+</ul>
+<div class="formula"><img src="images/qubit.png" alt="量子比特"/></div>
+<ul>
+  <li><b>各种诠释</b>：哥本哈根、多世界、隐变量、系综……这些是对"测量坍缩"的哲学解释，不影响计算结果。</li>
+</ul>
+
+<h2>学习路线图（建议顺序）</h2>
+<div class="roadmap">
+<p><b>数学工具(1) → 波函数与算符(2) → 薛定谔方程(3) → 无限深势阱(4) → 谐振子+氢原子(5) → 不确定性原理(6) → 矩阵力学(7) → [进阶：纠缠/量子计算(8)]</b></p>
+</div>
+<p><b>配套练习建议：</b></p>
+<ul>
+  <li>算无限深势阱的归一化系数。</li>
+  <li>验证波函数正交性 ∫<sub>0</sub><sup>L</sup> ψ<sub>1</sub>ψ<sub>2</sub> dx = 0。</li>
+  <li>计算谐振子的升降算符作用。</li>
+  <li>用 p̂ = −iℏ ∂<sub>x</sub> 推导对易子 [x̂, p̂] = iℏ。</li>
+</ul>
+
+<h2>推荐的免费资源</h2>
+<ul>
+  <li><b>视频</b>：MIT OCW 8.04（经典量子力学入门）；YouTube 上 Stanford Quantum Mechanics（Susskind）。</li>
+  <li><b>书（中文）</b>：曾谨言《量子力学》、格里菲斯《量子力学概论》（公式推导详尽，最适合自学）。</li>
+  <li><b>在线练习</b>：用 Jupyter 可视化波函数演化，亲手画波函数。</li>
+</ul>
+
+<hr/>
+<p style="color:#888; font-size:0.85em;">本教程由 AI 生成。所有数学公式以图片渲染，图片存放在同目录 images/ 文件夹。</p>
+</body>
+</html>
